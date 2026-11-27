@@ -8,14 +8,24 @@ Checklist da vistoria de entrega da unidade, para usar no celular durante a visi
   - lista montada sozinha;
   - **Copiar resumo** gera o texto para WhatsApp ou e-mail;
   - **Imprimir / PDF** gera o relatório com as linhas de assinatura.
-- **Onde ficam os dados:** só no aparelho (localStorage). Não tem login, banco nem chave, e nada sai do celular.
+- **Onde ficam os dados:** no banco do Hydra (schema `app_vistoria_exemplo`), com login da conta FGR. Sem internet, a vistoria fica guardada no aparelho e é enviada quando a conexão voltar.
+- **Quem faz o quê:** leitor vê; vistoriador cria e edita enquanto é rascunho e conclui; admin reabre, apaga e libera acessos. Vistoria concluída fica travada.
 
-O Dockerfile e o nginx são os mesmos do modelo do guia.
+O Dockerfile e o nginx são os do modelo do guia (o CSP libera só a API do Hydra).
+
+## Ligar o banco (uma vez)
+
+1. **Studio → SQL Editor:** rode `banco/01-vistorias.sql`. A consulta do fim deve dar `true` em todas as colunas.
+2. Espere uns 5 minutos para a API enxergar o schema novo.
+3. Em `site/app.js`, cole a chave **anon** do Lab em `anonKey` (nunca a service_role).
+4. Commit, push e **Redeploy** no Coolify.
+5. Para liberar mais gente: `insert into app_vistoria_exemplo.acessos (email, nome, papel) values ('fulano@fgr.com.br', 'Fulano', 'vistoriador');`
 
 ```
 Dockerfile      nginx:alpine servindo site/ na porta 80
 nginx.conf      cabeçalhos de segurança do modelo
-site/app.js     cômodos e itens no topo: "MUDE AQUI AO VIVO"
+site/app.js     login, lista, salvar; cômodos e itens no topo: "MUDE AQUI AO VIVO"
+banco/          SQL do banco (rodar no Studio)
 ```
 
 ## Roteiro ao vivo (~8 min)

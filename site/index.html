@@ -10,51 +10,95 @@
 <link rel="stylesheet" href="estilo.css">
 </head>
 <body>
-<header class="topo">
-  <img class="logo" src="img/logo-fgr-cor.png" alt="FGR Incorporações" width="112" height="60">
-  <div>
-    <h1>Vistoria de Entrega</h1>
-    <p class="sub">Checklist da unidade, com o resumo das pendências</p>
-  </div>
-</header>
 
-<main class="conteudo">
-  <section class="cartao" aria-labelledby="t-dados">
-    <h2 id="t-dados">Dados da vistoria</h2>
-    <div class="campos">
-      <label>Empreendimento<input id="empreendimento" list="lista-emp" autocomplete="off"></label>
-      <label>Unidade<input id="unidade" placeholder="Ex.: Casa 12, Apto 304"></label>
-      <label>Cliente<input id="cliente" autocomplete="off"></label>
-      <label>Data<input id="data" type="date"></label>
-      <label>Vistoriador<input id="vistoriador" autocomplete="off"></label>
+<!-- LOGIN (padrão FGR) -->
+<div id="telaLogin" class="login-screen">
+  <main class="login-wrap">
+    <div class="login-card">
+      <img src="img/logo-fgr-cor.png" alt="FGR Incorporações" class="login-logo-img" width="187" height="100">
+      <h1>Vistoria de Entrega</h1>
+      <p class="login-area">Entrega de Obras</p>
+      <button type="button" class="btn-microsoft" id="btnEntrar">
+        <svg width="20" height="20" viewBox="0 0 21 21" aria-hidden="true"><rect x="1" y="1" width="9" height="9" fill="#F25022"/><rect x="11" y="1" width="9" height="9" fill="#7FBA00"/><rect x="1" y="11" width="9" height="9" fill="#00A4EF"/><rect x="11" y="11" width="9" height="9" fill="#FFB900"/></svg>
+        Entrar com a conta FGR
+      </button>
+      <div id="erroLogin" class="login-error" role="alert"></div>
     </div>
-    <datalist id="lista-emp"></datalist>
-  </section>
+    <p class="login-rodape">Acesso restrito a contas da FGR. O acesso é liberado pelo administrador do app.</p>
+  </main>
+</div>
 
-  <div class="progresso" aria-live="polite">
-    <div class="barra"><span id="barra"></span></div>
-    <p><strong id="feitos">0</strong> de <span id="total">0</span> itens · <strong id="pendencias" class="alerta">0</strong> <span id="rot-pend">pendências</span></p>
-  </div>
-
-  <div id="comodos"></div>
-
-  <section class="cartao resumo" aria-labelledby="t-resumo">
-    <h2 id="t-resumo">Pendências</h2>
-    <ol id="lista-pend"></ol>
-    <p id="sem-pend" class="vazio">Nenhuma pendência marcada.</p>
-    <div class="assinaturas">
-      <p>Assinatura do cliente</p>
-      <p>Assinatura FGR</p>
+<!-- APP -->
+<div id="telaApp" hidden>
+  <header class="topo">
+    <img class="logo" src="img/logo-fgr-cor.png" alt="FGR Incorporações" width="90" height="48">
+    <div class="topo-titulo">
+      <h1>Vistoria de Entrega</h1>
+      <p class="sub" id="quem"></p>
     </div>
-  </section>
+    <button type="button" class="btn-sair" id="btnSair">Sair</button>
+  </header>
 
-  <div class="acoes">
-    <button id="copiar" class="btn">Copiar resumo</button>
-    <button id="imprimir" class="btn btn-sec">Imprimir / PDF</button>
-    <button id="nova" class="btn btn-sec">Nova vistoria</button>
-  </div>
-  <p class="nota">Os dados ficam só neste aparelho. <span id="versao"></span></p>
-</main>
+  <!-- LISTA -->
+  <main id="telaLista" class="conteudo">
+    <div class="lista-topo">
+      <h2>Vistorias</h2>
+      <button id="btnNova" class="btn" hidden>Nova vistoria</button>
+    </div>
+    <input id="busca" type="search" placeholder="Buscar por empreendimento, unidade ou cliente" aria-label="Buscar vistoria">
+    <div id="lista" class="lista" aria-live="polite"></div>
+  </main>
+
+  <!-- VISTORIA -->
+  <main id="telaVistoria" class="conteudo" hidden>
+    <div class="barra-acoes">
+      <button id="btnVoltar" class="btn btn-sec btn-peq">‹ Vistorias</button>
+      <span id="estadoSalvo" class="estado" role="status"></span>
+    </div>
+
+    <p id="avisoTravada" class="aviso" hidden></p>
+
+    <section class="cartao" aria-labelledby="t-dados">
+      <h2 id="t-dados">Dados da vistoria</h2>
+      <div class="campos">
+        <label>Empreendimento<input id="empreendimento" list="lista-emp" autocomplete="off" maxlength="120"></label>
+        <label>Unidade *<input id="unidade" placeholder="Ex.: Casa 12, Apto 304" maxlength="60"></label>
+        <label>Cliente<input id="cliente" autocomplete="off" maxlength="120"></label>
+        <label>Data<input id="data" type="date"></label>
+        <label>Vistoriador<input id="vistoriador" autocomplete="off" maxlength="120"></label>
+      </div>
+      <datalist id="lista-emp"></datalist>
+    </section>
+
+    <div class="progresso" aria-live="polite">
+      <div class="barra"><span id="barra"></span></div>
+      <p><strong id="feitos">0</strong> de <span id="total">0</span> itens · <strong id="pendencias" class="alerta">0</strong> <span id="rot-pend">pendências</span></p>
+    </div>
+
+    <div id="comodos"></div>
+
+    <section class="cartao resumo" aria-labelledby="t-resumo">
+      <h2 id="t-resumo">Pendências</h2>
+      <ol id="lista-pend"></ol>
+      <p id="sem-pend" class="vazio">Nenhuma pendência marcada.</p>
+      <div class="assinaturas">
+        <p>Assinatura do cliente</p>
+        <p>Assinatura FGR</p>
+      </div>
+    </section>
+
+    <div class="acoes">
+      <button id="concluir" class="btn">Concluir vistoria</button>
+      <button id="reabrir" class="btn btn-sec" hidden>Reabrir</button>
+      <button id="copiar" class="btn btn-sec">Copiar resumo</button>
+      <button id="imprimir" class="btn btn-sec">Imprimir / PDF</button>
+      <button id="apagar" class="btn btn-perigo" hidden>Apagar</button>
+    </div>
+  </main>
+  <p class="nota">Salva no banco do Hydra. Sem internet, guarda no aparelho e envia quando voltar. <span id="versao"></span></p>
+</div>
+
+<script src="js/vendor/supabase-js-2.112.3.min.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
