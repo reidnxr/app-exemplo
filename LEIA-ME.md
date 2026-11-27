@@ -8,7 +8,7 @@ Checklist da vistoria de entrega da unidade, para usar no celular durante a visi
   - lista montada sozinha;
   - **Copiar resumo** gera o texto para WhatsApp ou e-mail;
   - **Imprimir / PDF** gera o relatório com as linhas de assinatura.
-- **Onde ficam os dados:** no banco do Hydra (schema `app_vistoria_exemplo`), com login da conta FGR. Sem internet, a vistoria fica guardada no aparelho e é enviada quando a conexão voltar.
+- **Onde ficam os dados:** no banco do Hydra (schema `app_entrega_vistoria`), com login da conta FGR. Sem internet, a vistoria fica guardada no aparelho e é enviada quando a conexão voltar.
 - **Quem faz o quê:** leitor vê; vistoriador cria e edita enquanto é rascunho e conclui; admin reabre, apaga e libera acessos. Vistoria concluída fica travada.
 
 O Dockerfile e o nginx são os do modelo do guia (o CSP libera só a API do Hydra).
@@ -19,7 +19,7 @@ O Dockerfile e o nginx são os do modelo do guia (o CSP libera só a API do Hydr
 2. Espere uns 5 minutos para a API enxergar o schema novo.
 3. Em `site/app.js`, cole a chave **anon** do Lab em `anonKey` (nunca a service_role).
 4. Commit, push e **Redeploy** no Coolify.
-5. Para liberar mais gente: `insert into app_vistoria_exemplo.acessos (email, nome, papel) values ('fulano@fgr.com.br', 'Fulano', 'vistoriador');`
+5. Para liberar mais gente: `insert into app_entrega_vistoria.acessos (email, nome, papel) values ('fulano@fgr.com.br', 'Fulano', 'vistoriador');`
 
 ```
 Dockerfile      nginx:alpine servindo site/ na porta 80

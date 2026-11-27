@@ -1,9 +1,9 @@
-// Vistoria de Entrega FGR — login Microsoft do Lab + banco do Hydra (schema app_vistoria_exemplo).
+// Vistoria de Entrega FGR — login Microsoft do Lab + banco do Hydra (schema app_entrega_vistoria).
 // A chave abaixo é a ANON (pública), nunca a service_role. Quem protege os dados são as regras do banco.
 const CONFIG = {
   url: 'https://dados.hydra.fgr.com.br',
   anonKey: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJyb2xlIjoiYW5vbiIsImlzcyI6InN1cGFiYXNlIiwiaWF0IjoxNzkwNTMxMTMyLCJleHAiOjIxMDU4OTExMzJ9.qKTpmcEWW1lafrW0gXu3NDywbZenczkfgJrROhoM-1A',
-  schema: 'app_vistoria_exemplo',
+  schema: 'app_entrega_vistoria',
 };
 
 // =====================================================================
