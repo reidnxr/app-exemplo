@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#8B0A1E">
+<title>Vistoria de Entrega - FGR</title>
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<header class="topo">
+  <img class="logo" src="img/logo-fgr-cor.png" alt="FGR Incorporações" width="112" height="60">
+  <div>
+    <h1>Vistoria de Entrega</h1>
+    <p class="sub">Checklist da unidade, com o resumo das pendências</p>
+  </div>
+</header>
+
+<main class="conteudo">
+  <section class="cartao" aria-labelledby="t-dados">
+    <h2 id="t-dados">Dados da vistoria</h2>
+    <div class="campos">
+      <label>Empreendimento<input id="empreendimento" list="lista-emp" autocomplete="off"></label>
+      <label>Unidade<input id="unidade" placeholder="Ex.: Casa 12, Apto 304"></label>
+      <label>Cliente<input id="cliente" autocomplete="off"></label>
+      <label>Data<input id="data" type="date"></label>
+      <label>Vistoriador<input id="vistoriador" autocomplete="off"></label>
+    </div>
+    <datalist id="lista-emp"></datalist>
+  </section>
+
+  <div class="progresso" aria-live="polite">
+    <div class="barra"><span id="barra"></span></div>
+    <p><strong id="feitos">0</strong> de <span id="total">0</span> itens · <strong id="pendencias" class="alerta">0</strong> <span id="rot-pend">pendências</span></p>
+  </div>
+
+  <div id="comodos"></div>
+
+  <section class="cartao resumo" aria-labelledby="t-resumo">
+    <h2 id="t-resumo">Pendências</h2>
+    <ol id="lista-pend"></ol>
+    <p id="sem-pend" class="vazio">Nenhuma pendência marcada.</p>
+    <div class="assinaturas">
+      <p>Assinatura do cliente</p>
+      <p>Assinatura FGR</p>
+    </div>
+  </section>
+
+  <div class="acoes">
+    <button id="copiar" class="btn">Copiar resumo</button>
+    <button id="imprimir" class="btn btn-sec">Imprimir / PDF</button>
+    <button id="nova" class="btn btn-sec">Nova vistoria</button>
+  </div>
+  <p class="nota">Os dados ficam só neste aparelho. <span id="versao"></span></p>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
